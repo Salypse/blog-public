@@ -37,6 +37,6 @@ describe("PostData component", () => {
     expect(screen.getByText("Test post 1 body")).toBeInTheDocument();
     expect(screen.getByText("Brandon")).toBeInTheDocument();
     expect(screen.getByText("October 19, 2026")).toBeInTheDocument();
-    expect(screen.getAllByRole("paragraph")).toHaveLength(3);
+    expect(screen.getAllByRole("paragraph")).toHaveLength(2);
   });
 });

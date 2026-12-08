@@ -10,7 +10,10 @@ function PostPreview({ post }) {
     timeZone: "America/Chicago",
   }).format(postDate);
 
-  const formattedBody = post.body.length >= 100 ? post.body.slice(0, 100) + "..." : post.body;
+  const parsedHtml = new DOMParser().parseFromString(post.body, "text/html");
+  const plainText = parsedHtml.body.textContent;
+
+  const formattedBody = plainText.length >= 100 ? plainText.slice(0, 100) + "..." : plainText;
 
   return (
     <article className={styles.post}>

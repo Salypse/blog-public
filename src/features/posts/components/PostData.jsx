@@ -1,4 +1,5 @@
 import styles from "../styles/PostData.module.css";
+import DOMPurify from "dompurify";
 
 function PostData({ post }) {
   const postDate = new Date(post.createdAt);
@@ -8,6 +9,8 @@ function PostData({ post }) {
     year: "numeric",
     timeZone: "America/Chicago",
   }).format(postDate);
+
+  const cleanHtml = DOMPurify.sanitize(post.body);
 
   return (
     <>
@@ -23,7 +26,7 @@ function PostData({ post }) {
         <p>{formattedDate}</p>
       </div>
 
-      <p id={styles["post-body"]}>{post.body}</p>
+      <div dangerouslySetInnerHTML={{ __html: cleanHtml }} id={styles["post-body"]} />
     </>
   );
 }
